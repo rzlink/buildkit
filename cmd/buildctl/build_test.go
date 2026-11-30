@@ -34,9 +34,11 @@ func testBuildWithLocalFiles(t *testing.T, sb integration.Sandbox) {
 		"sh -c 'echo -n bar > foo2'",
 		`cmd /S /C ">C:\\Windows\\Temp\\foo2 echo bar"`,
 	)
+	// Nano Server lacks fc.exe. Match the single line and check the byte length.
 	compareFiles := integration.UnixOrWindows(
 		"cmp -s /mnt/foo foo2",
-		`fc.exe /B C:\\mnt\\foo C:\\Windows\\Temp\\foo2`,
+		`cmd /S /C "findstr /L /X /G:C:\\Windows\\Temp\\foo2 C:\\mnt\\foo >NUL && `+
+			`for %I in (C:\\mnt\\foo) do for %J in (C:\\Windows\\Temp\\foo2) do if not %~zI==%~zJ exit /b 1"`,
 	)
 
 	st := llb.Image(img).
