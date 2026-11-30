@@ -16,7 +16,7 @@ func init() {
 	workers.InitContainerdWorker()
 }
 
-func TestIntegration(t *testing.T) {
+func TestCLIIntegration(t *testing.T) {
 	integration.Run(t, integration.TestFuncs(
 		testDiskUsage,
 		testBuildWithLocalFiles,
