@@ -32,11 +32,11 @@ func testBuildWithLocalFiles(t *testing.T, sb integration.Sandbox) {
 	img := integration.UnixOrWindows("busybox", "nanoserver:latest")
 	createFile := integration.UnixOrWindows(
 		"sh -c 'echo -n bar > foo2'",
-		`cmd /S /C "echo bar>C:/foo2"`,
+		`cmd /S /C ">C:\\Windows\\Temp\\foo2 echo bar"`,
 	)
 	compareFiles := integration.UnixOrWindows(
 		"cmp -s /mnt/foo foo2",
-		`cmd /S /C "findstr /X /C:bar C:\\mnt\\foo >NUL"`,
+		`fc.exe /B C:\\mnt\\foo C:\\Windows\\Temp\\foo2`,
 	)
 
 	st := llb.Image(img).
